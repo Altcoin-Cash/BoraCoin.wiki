@@ -4,6 +4,7 @@
 ### From control wallet debug window
 
 masternode genkey     ### gets MASTERNODE_PRIVKEY
+
 getaccountaddress mn  ###  make masternode address
 
 ##### Send 8080 BORA to the generated address and wait till fully confirmated
@@ -17,7 +18,9 @@ MN1 IP:25888 MASTERNODE_PRIVKEY COLLAB_OUTPUT COLLAB_PLACEMENT
 ##### Add to Bora.conf of control wallet
 
 masternode=1
+
 masternodeprivkey=MASTERNODE_PRIVKEY
+
 externalip=IP-to-vps:25888
 
 ***
