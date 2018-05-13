@@ -31,25 +31,37 @@ externalip=IP-to-vps:25888
 ##### Set firewall rules on server
 
 ufw allow ssh/tcp
+
 ufw limit ssh/tcp
+
 ufw allow 25888/tcp
+
 ufw allow 25889/tcp
+
 ufw logging on 
+
 ufw enable
+
 ufw status
 
 ##### create a user for BORA and switch to user bora
 
 adduser bora
+
 usermod -aG sudo bora
+
 su bora
+
 cd
 
 ##### get wallet and build it
 
 wget https://github.com/tonyzenwinski/BoraCoin/archive/V1.0.tar.gz
+
 tar -xvzf V1.0.tar.gz
+
 cd BoraCoin-1.0/src/
+
 make -f makefile.unix
 
 ##### Then start the daemon to create config folder:
@@ -67,12 +79,19 @@ service bora stop
 nano /home/bora/.Bora/Bora.conf
 
 addnode=221.162.18.253:25888
+
 masternode=1 externalip=IP:25888
+
 masternodeprivkey=MASTERNODE_PRIVKEY
+
 rpcuser=Borarpc
+
 rpcpassword=somethingdifferent
+
 rpcallowip=127.0.0.1
+
 maxconnections=256
+
 masternode=1
 
 ##### ctrl+x to exit, answer Y to save
@@ -80,10 +99,14 @@ masternode=1
 ##### Then start the daemon again:
 
  /home/bora/BoraCoin-1.0/src/borad -daemon
+
 OR
+
 service bora start
+
 ***
 ### In wallet > Debug
+
 masternode start
 
 
